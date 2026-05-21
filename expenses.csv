@@ -1,0 +1,11 @@
+date,department,category,amount,vendor,notes
+2024-01-05,IT,Cloud,42000,AWS,EC2 compute usage
+2024-01-18,Finance,Software,18000,SAP,ERP license renewal
+2024-02-03,HR,Recruitment,12000,LinkedIn,Job postings
+2024-02-14,IT,Cloud,48000,AWS,Increased server load
+2024-03-01,Operations,Logistics,22000,DHL,Inter-city shipments
+2024-03-12,Marketing,Advertising,15000,Google Ads,Campaign spend
+2024-03-25,IT,Software,26000,Atlassian,Jira and Confluence licenses
+2024-04-07,HR,Training,14000,Coursera,Employee upskilling
+2024-04-18,Operations,Utilities,19000,Tata Power,Office electricity
+2024-05-02,IT,Cloud,53000,AWS,High traffic workload
