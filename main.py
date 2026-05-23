@@ -23,8 +23,8 @@ import pandas as pd
 from dotenv import load_dotenv
 
 from langchain.schema import Document
-from langchain.embeddings import HuggingFaceEmbeddings
-from langchain.vectorstores import Chroma
+from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_community.vectorstores import Chroma
 from langchain.tools import Tool
 from langchain.agents import initialize_agent, AgentType
 from langchain_groq import ChatGroq
@@ -43,7 +43,7 @@ if not GROQ_API_KEY:
 # ===============================
 # CONFIG
 # ===============================
-CSV_PATH = "expenses.csv"
+CSV_PATH = os.path.join(os.path.dirname(__file__), "expenses.csv")
 VECTOR_DB_PATH = "./expense_vector_db"
 
 
@@ -115,7 +115,7 @@ retriever = vectordb.as_retriever(search_kwargs={"k": 5})
 print("⚡ Initializing Groq LLM...")
 llm = ChatGroq(
     groq_api_key=GROQ_API_KEY,
-    model_name="llama-3.1-8b-instant",
+    model_name="llama-3.1-70b-versatiles",
     temperature=0.2
 )
 

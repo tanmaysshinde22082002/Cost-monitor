@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Cost Monitor - Expense Management & AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">💰 Cost Monitor</div>
+            <ul class="nav-links">
+                <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#chat" class="nav-link">AI Assistant</a></li>
+                <li><a href="#forecast" class="nav-link">Forecast</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container main-content">
+        
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="section active">
+            <h2>📊 Dashboard</h2>
+            
+            <!-- TOTAL EXPENSE CARD -->
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <div class="stat-label">Total Expenses</div>
+                    <div class="stat-value" id="totalExpense">₹0</div>
+                    <div class="stat-sub">Across all departments</div>
+                </div>
+            </div>
+
+            <!-- CHARTS SECTION -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>📂 Expenses by Department</h3>
+                    <canvas id="departmentChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>🏷️ Expenses by Category</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- RECENT TRANSACTIONS -->
+            <div class="section-card">
+                <h3>🔄 Recent High-Value Transactions</h3>
+                <div class="table-responsive">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Department</th>
+                                <th>Category</th>
+                                <th>Vendor</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTransactions">
+                            <tr><td colspan="5" class="loading">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI ASSISTANT SECTION -->
+        <section id="chat" class="section">
+            <h2>🤖 AI Assistant</h2>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <div class="message-content">
+                            👋 Hi! I'm your Expense AI Assistant. Ask me anything about your expenses, like:
+                            <ul>
+                                <li>"What's the total expense?"</li>
+                                <li>"Which department spends the most?"</li>
+                                <li>"What's the forecast for next month?"</li>
+                                <li>"Analyze IT department spending"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Ask about expenses, forecasts, or optimizations..."
+                            autocomplete="off"
+                        >
+                        <button id="sendBtn" class="send-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORECAST SECTION -->
+        <section id="forecast" class="section">
+            <h2>📈 6-Month Expense Forecast</h2>
+            <div class="chart-card">
+                <canvas id="forecastChart"></canvas>
+            </div>
+            <div class="forecast-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Projected Expense (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="forecastTable">
+                        <tr><td colspan="2" class="loading">Loading forecast...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>💡 Cost Monitor - AI-Powered Expense Management & Planning Assistant</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
